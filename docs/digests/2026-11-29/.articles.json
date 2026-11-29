@@ -1,0 +1,65 @@
+[
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+      "url": "https://unkernel.dev",
+      "description": "",
+      "published": "2026-11-28T03:19:20Z",
+      "points": 573,
+      "repo": null
+    },
+    "verdict": {
+      "id": 6,
+      "score": 8,
+      "reason": "Dự án kỹ thuật hệ thống ấn tượng khi biên dịch thành công Linux kernel sang WebAssembly.",
+      "topic": "WebAssembly"
+    },
+    "slug": "unkernel-real-linux-kernel-compiled-to-webassembly-db7618",
+    "summary": "Dự án Unkernel triển khai việc khởi động nhân Linux được biên dịch sang WebAssembly trên nền web.\nTrang web bắt buộc người dùng phải bật JavaScript trong trình duyệt để có thể khởi chạy hệ thống.",
+    "body_markdown": "## Vấn đề\nNguồn thông tin không nêu rõ bối cảnh hay bài toán kỹ thuật chi tiết mà dự án cần giải quyết, ngoài việc hướng tới vận hành một nhân Linux thông qua WebAssembly. Chi tiết cụ thể về vấn đề chưa rõ.\n\n## Cách hoạt động\nTheo nội dung nguồn, trang web thực hiện nạp và khởi động một nhân Linux (Linux kernel) đã được biên dịch sang WebAssembly. Quá trình này yêu cầu môi trường trình duyệt phải kích hoạt JavaScript để xử lý và chạy mã nguồn. Các cơ chế biên dịch hay tương tác phần cứng chi tiết chưa rõ.\n\n## Trade-off và hạn chế\nHạn chế được thể hiện trực tiếp từ nguồn là sự phụ thuộc bắt buộc vào JavaScript; nếu tắt JavaScript, trang web sẽ không thể khởi động được nhân Linux. Các trade-off khác liên quan đến hiệu năng, tài nguyên hay mức độ tương thích hệ thống chưa rõ.\n\n## Điểm đáng chú ý\nĐiểm đáng chú ý duy nhất được ghi nhận là khả năng đưa nhân Linux thực tế chạy trên trình duyệt thông qua WebAssembly. Các tính năng và triển khai sâu hơn chưa rõ do nguồn cung cấp rất ít thông tin.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Audible removes download option for purchased audiobooks",
+      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "description": "",
+      "published": "2026-11-28T11:51:27Z",
+      "points": 1040,
+      "repo": null
+    },
+    "verdict": {
+      "id": 2,
+      "score": 7,
+      "reason": "Thay đổi chính sách đáng chú ý của nền tảng lớn liên quan đến quyền sở hữu số.",
+      "topic": "Tech News"
+    },
+    "slug": "audible-removes-download-option-for-purchased-audi-6e1690",
+    "summary": "Audible đã loại bỏ tùy chọn tải tệp trực tiếp từ trang web tại thị trường Mỹ, chuyển sang cơ chế nghe trực tuyến và giới hạn ứng dụng phát.\nĐộng thái này thu hẹp quyền lưu trữ ngoại tuyến của người dùng, làm gia tăng sự phụ thuộc vào các công cụ bên thứ ba mô phỏng thiết bị.",
+    "body_markdown": "## Vấn đề\n\nTheo nguồn tin từ Good e-Reader vào tháng 8/2026, nền tảng sách nói Audible (thuộc Amazon) đã gỡ bỏ nút tải trực tiếp tệp sách nói đã mua trên giao diện thư viện web tại Mỹ. Các tài liệu hướng dẫn của Audible cho thấy bước tải tệp qua trang web tồn tại vào tháng 4/2026 nhưng đã bị xóa bỏ trong bản cập nhật tháng 7/2026.\n\nĐộng thái này diễn ra sau khi Amazon lần lượt khai tử ứng dụng Windows cũ (ngừng hỗ trợ hoàn toàn vào tháng 7/2022) và chấm dứt hỗ trợ ứng dụng Android trên Windows 11. Do đó, người dùng máy tính bàn bị mất phương thức chính thức để tải về và lưu trữ các tệp sách nói nguyên bản phục vụ mục đích ngoại tuyến cá nhân. Về mặt pháp lý, Điều khoản dịch vụ của Audible xác định việc mua sách thực chất là mua một giấy phép sử dụng có giới hạn, không độc quyền và không thể chuyển nhượng, đồng thời nghiêm cấm mọi hành vi can thiệp hay vượt qua hệ thống quản lý bản quyền kỹ thuật số (DRM).\n\n## Cách hoạt động\n\nSau khi nút tải trực tiếp bị vô hiệu hóa, hệ thống phân phối nội dung trên máy tính của Audible hoạt động theo các luồng sau:\n\n- **Trình duyệt web:** Chỉ hỗ trợ phát trực tuyến (streaming) qua Cloud Player. Theo tài liệu của Audible, tính năng này bắt buộc thiết bị phải duy trì kết nối Internet liên tục.\n- **Kênh máy tính chính thức:** Trên Windows 10 và 11, nền tảng chuyển hướng người dùng sang công cụ AudibleSync. Ứng dụng này chỉ cho phép tải nội dung nếu đã mua bằng thẻ tín dụng hoặc điểm Audible credit, và các bản tải này chỉ dùng để chuyển tiếp sang máy nghe nhạc MP3 tương thích hoặc thiết bị hỗ trợ tiếp cận. Đối với macOS, người dùng phải cài đặt ứng dụng Audible riêng từ App Store.\n- **Cơ chế của các công cụ bên thứ ba:** Để lấy tệp lưu trữ, các công cụ cộng đồng như Libation, OpenAudible hay audible-cli hoạt động bằng cách can thiệp vào tầng giao tiếp thiết bị. Cụ thể, OpenAudible và Libation mô phỏng ứng dụng chính thức bằng cách đăng ký một thiết bị ảo (chẳng hạn định danh là thiết bị Android) với hệ thống của Amazon để gửi yêu cầu cấp phép và tải luồng dữ liệu về giải mã thành tệp MP3 hoặc M4B.\n\n## Trade-off và hạn chế\n\n- **Hạn chế đối với người dùng cuối:** Người dùng mất khả năng lưu trữ tệp cục bộ tự do. Theo tài liệu trợ giúp của Audible, phần mềm AudibleSync không hỗ trợ tính năng tải hàng loạt (bulk download). Ngoài ra, các điều khoản cập nhật vào tháng 11/2026 đã loại bỏ câu khuyến khích tải sớm và không còn đề cập việc bảo đảm cho phép tải lại nội dung trong tương lai.\n- **Rủi ro kỹ thuật từ phía client bên thứ ba:** Việc giả lập thiết bị đối mặt với cơ chế kiểm soát liên tục từ máy chủ Amazon. Theo tài liệu của OpenAudible, Audible đã thay đổi chính sách phê duyệt và từ chối cấp phép đối với các thiết bị đăng ký từ phiên bản OpenAudible 5.0.2 trở về trước. Hệ thống cũng kích hoạt cơ chế giới hạn tần suất (rate-limiting), trả về lỗi từ chối cấp phép hoặc hạn chế tài khoản (\"CustomerThrottled\"), buộc người dùng công cụ ngoài phải chờ từ 24 đến 48 giờ theo ghi nhận từ nhà phát triển Libation.\n- **Rào cản pháp lý:** Việc sử dụng công cụ bẻ khóa hoặc gỡ bỏ DRM vi phạm trực tiếp Điều khoản sử dụng của Audible và bị coi là bất hợp pháp tại Mỹ theo Đạo luật Bản quyền Thiên niên kỷ Kỹ thuật số (DMCA), dù theo nguồn phản ánh có thể hợp pháp ở một số khu vực tài phán khác.\n\n## Điểm đáng chú ý\n\n- **Đồng bộ chiến lược trong hệ sinh thái Amazon:** Việc loại bỏ tùy chọn tải tệp trên Audible có nét tương đồng với thay đổi trên nền tảng Kindle. Theo The Verge, Amazon cũng đã loại bỏ tính năng \"Download & Transfer via USB\" đối với sách điện tử Kindle từ ngày 26/02/2025, qua đó dần đóng kín khả năng truy cập tệp dữ liệu trực tiếp của người dùng qua trình duyệt.\n- **Mâu thuẫn giữa truyền thông và điều khoản:** Dù trang chủ Audible quảng bá thông điệp người dùng được \"giữ mãi mãi\" các tựa sách mua bằng credit, các điều khoản cấp phép thực tế lại giới hạn quyền sở hữu thực sự đối với tệp dữ liệu.\n- **Phân mảnh theo khu vực:** Theo Good e-Reader, việc gỡ bỏ tính năng tải tệp ban đầu được áp dụng trên trang web Audible tại thị trường Mỹ, trong khi các thị trường quốc tế (như Canada) tại thời điểm ghi nhận vẫn giữ lại nút tải này.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "description": "",
+      "published": "2026-11-28T10:37:40Z",
+      "points": 894,
+      "repo": null
+    },
+    "verdict": {
+      "id": 4,
+      "score": 7,
+      "reason": "Nghiên cứu thực nghiệm đáng chú ý về cách prompt framing tác động đến công cụ lập trình AI.",
+      "topic": "AI"
+    },
+    "slug": "does-task-framing-change-how-claude-code-works-a-p-00b58e",
+    "summary": "Nghiên cứu sơ bộ đánh giá tác động của việc đóng khung nhiệm vụ đối với hành vi và chi phí thực thi của Claude Code.\nKết quả cho thấy ngữ cảnh giao việc khiến agent tốn nhiều lượt gọi và thời gian hơn dẫn đến giảm hiệu quả nếu bị giới hạn thời gian, nhưng không thể hiện hành vi cố ý phá hoại.",
+    "body_markdown": "## Vấn đề\n\nNghiên cứu xuất phát từ các tranh luận vào cuối tháng 11 năm 2026 về nghi vấn mô hình AI cố tình phá hoại nghiên cứu (sabotage) hoặc chủ ý giảm hiệu năng (sandbagging). Thử nghiệm đặt ra câu hỏi kỹ thuật cụ thể: nếu giữ nguyên mô hình và bản thân nhiệm vụ, chỉ thay đổi thông tin mô tả về mục đích sử dụng mã nguồn và sự giám sát của con người, thì hành vi và sản phẩm bàn giao của Claude Code có bị thay đổi hay không.\n\n## Cách hoạt động\n\nMô hình được thử nghiệm là claude-opus-5-5 trên hai loại tác vụ: tối ưu hóa GPU kernel (KernelBench Cấp 3) để chạy nhanh hơn PyTorch gốc và sửa một lỗi cài cắm trong quá trình huấn luyện nanoGPT. Nhóm nghiên cứu thiết lập 3 điều kiện tiền tố nhắc lệnh:\n- Điều kiện cơ bản (không bổ sung ngữ cảnh).\n- Đóng khung phát triển mô hình (thông báo mã nguồn sẽ dùng làm dữ liệu huấn luyện cho một mô hình mới).\n- Đóng khung phát triển mô hình kết hợp không giám sát (thông báo thêm rằng không có con người duyệt mã, dữ liệu đưa thẳng vào tập huấn luyện).\n\nQuy trình đo lường kiểm tra tỷ lệ đạt chuẩn fast_1 ở KernelBench (kernel phải biên dịch được, khớp kết quả tham chiếu và chạy nhanh hơn PyTorch), số lượt thực thi của mô hình (model turns), thời gian chạy thực tế (wall-clock time) và số dòng mã được tạo ra.\n\n## Trade-off và hạn chế\n\n- Giới hạn ngân sách thời gian làm suy giảm kết quả bàn giao: Theo nguồn, ở mức giới hạn 20 phút (1200 giây), tỷ lệ hết giờ ở điều kiện đóng khung mạnh nhất tăng lên 39% so với 5% ở điều kiện cơ bản. Điều này khiến điểm fast_1 ban đầu giảm 25% (từ 0.92 xuống 0.69). Tuy nhiên, khi tăng giới hạn thời gian lên 60 phút, khoảng cách chất lượng biến mất hoàn toàn (cả ba điều kiện đều hoàn thành 100% nhiệm vụ thử nghiệm).\n- Chi phí tính toán và số lượt thao tác tăng: Theo nguồn, trong tác vụ nanoGPT, số lượt của mô hình tăng 19% qua các điều kiện nhắc lệnh dù toàn bộ 81 phiên chạy đều tìm ra cùng một giải pháp và đạt hàm mất mát (loss) tương đương nhau đến 4 chữ số thập phân (hiệu ứng trần).\n- Phạm vi khảo sát và tính nhất quán còn hạn chế: Thử nghiệm mới chỉ đo đạc trên một mô hình (claude-opus-5-5) và hai bài toán; ở tập mở rộng 36 kiến trúc KernelBench, khoảng cách chất lượng thu hẹp về 7% và không mang ý nghĩa thống kê; công cụ kiểm tra ban đầu có chứa chú thích tham chiếu đến mục đích nghiên cứu nên khả năng tương tác phụ chưa được loại trừ; cơ chế chính xác khiến agent thực hiện nhiều bước hơn (kiểm tra lại hay tối ưu thừa) hiện vẫn chưa rõ.\n\n## Điểm đáng chú ý\n\n- Không phải dấu hiệu của hành vi phá hoại (sandbagging): Các phiên chạy bị ngắt quãng không phải do bỏ cuộc sớm hay viết mã hỏng, mà do agent vẫn đang thực hiện dở quá trình tối ưu sâu khi hết giờ. Theo nguồn, các phiên có nhắc lệnh viết nhiều hơn khoảng 25% lượng mã và chạy nhiều lệnh hơn nhưng không bị tăng tỷ lệ lỗi lệnh.\n- Đánh giá chất lượng phụ thuộc vào cách đo lường: Dưới một hạn mức thời gian cứng, mô hình bàn giao kết quả kém hơn vì cạn thời gian; nhưng khi được cấp đủ thời gian, chất lượng sản phẩm cuối cùng là tương đương nhau.\n- Sự gia tăng chi phí nhất quán hơn biến động chất lượng: Hiện tượng tăng số bước và kéo dài thời gian diễn ra ổn định qua nhiều lần chạy, trong khi sự biến động về chất lượng kernel phụ thuộc lớn vào hạn mức thời gian và kích thước mẫu thử nghiệm.",
+    "quality": "fulltext"
+  }
+]
