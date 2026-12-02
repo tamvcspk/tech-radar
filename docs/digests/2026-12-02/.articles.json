@@ -1,0 +1,149 @@
+[
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "description": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-... https://huggingface.co/Amazon-FMR/Ergo , https://huggingface.co/collections/Amazon-FMR/amazon-ergo",
+      "published": "2026-12-01T17:52:30Z",
+      "points": 1661,
+      "repo": null
+    },
+    "verdict": {
+      "id": 13,
+      "score": 9,
+      "reason": "Amazon ra mắt mô hình AI trọng số mở đầu tiên với chi phí tối ưu.",
+      "topic": "AI"
+    },
+    "slug": "amazon-ergo-a-fast-cost-effective-open-weights-mod-982c31",
+    "summary": "Amazon ra mắt Ergo, mô hình lý luận dạng agent mở trọng số được thiết kế cho tác vụ kỹ thuật phần mềm với kiến trúc Mixture-of-Experts đạt 1,1 nghìn tỷ tham số.\nMô hình chú trọng tối ưu chi phí và tốc độ suy luận trên phần cứng Trainium, hỗ trợ tự vận hành hoặc tích hợp qua đám mây với chính sách bảo mật dữ liệu.",
+    "body_markdown": "## Vấn đề\n\nCác mô hình AI phục vụ tác vụ agent doanh nghiệp và phát triển phần mềm thường đòi hỏi khả năng xử lý các chuỗi tác vụ phức tạp, tự kiểm tra và vận hành tự chủ mà không cần con người can thiệp liên tục. Tuy nhiên, việc triển khai thực tế gặp trở ngại lớn về chi phí suy luận, độ trễ xử lý và sự phụ thuộc vào các mô hình đóng thiếu khả năng tùy biến. Thêm vào đó, việc cấp quyền cho agent thao tác trực tiếp với hệ thống làm tăng nguy cơ an toàn thông tin, chẳng hạn như vô tình xóa tệp, để lộ thông tin xác thực hoặc bị tấn công qua chỉ thị độc hại ẩn trong nội dung đọc.\n\n## Cách hoạt động\n\n- Kiến trúc Mixture-of-Experts (MoE): Mô hình sở hữu tổng cộng 1,1 nghìn tỷ tham số, nhưng theo nguồn, chỉ kích hoạt 55 tỷ tham số cho mỗi token trong quá trình xử lý, giúp tiết kiệm tài nguyên tính toán.\n- Quy trình huấn luyện: Hệ thống được tiền huấn luyện trên cụm GPU lớn của AWS với hạ tầng chịu lỗi và tất định theo bit (bitwise deterministic), đạt tỷ lệ goodput 96% theo nguồn. Giai đoạn hậu huấn luyện sử dụng kết hợp nhiều bộ tăng tốc, bao gồm AWS Trainium. Đội ngũ phát triển sử dụng thang quy luật tỷ lệ (scaling ladder) để ngoại suy chính xác hiệu năng và loại bỏ hiện tượng đột biến tổn thất (loss spikes).\n- Vận hành tác vụ agent: Ergo tiếp nhận yêu cầu, tự tìm hiểu vấn đề, thực thi từng bước, đối chiếu kiểm tra công việc và tự động dừng khi tác vụ hoàn thành mà không cần con người can thiệp giữa chừng.\n- Tối ưu hóa suy luận: Khi chạy trên AWS Trainium3 thông qua Amazon Bedrock, mô hình đạt tốc độ hơn 400 token đầu ra mỗi giây theo nguồn. Chế độ Turbo mode kết hợp Trainium3 với chip Trainium3SR (dựa trên SRAM chuyên biệt cho pha sinh token) cho phép nâng tốc độ xử lý lên 2.200 token đầu ra mỗi giây theo nguồn.\n\n## Trade-off và hạn chế\n\n- Trách nhiệm bảo mật khi tự host: Dù cung cấp trọng số mở, người dùng tự triển khai trên phần cứng riêng phải tự chịu hoàn toàn trách nhiệm đánh giá an toàn, kiểm soát môi trường thực thi và bảo vệ dữ liệu runtime mà không có sẵn các lớp bảo vệ tự động như hệ thống AWS Nitro.\n- Hạ tầng lưu trữ mô hình lớn: Tổng dung lượng tham số lên tới 1,1 nghìn tỷ, đòi hỏi năng lực phần cứng lưu trữ và nạp mô hình đáng kể dù lượng tham số kích hoạt mỗi token là 55 tỷ.\n- Tình trạng phát hành của chế độ Turbo: Tính năng Turbo mode (2.200 token/giây) hiện mới chỉ ở dạng xem trước giới hạn (limited preview) và mức giá cụ thể theo nguồn vẫn chưa rõ.\n- Hiệu năng trên văn bản: Dù base model vượt trội về mã nguồn, điểm tổn thất (loss) của mô hình trên tập tài liệu held-out vẫn xếp sau Kimi K3 một khoảng 0,0002 NPB (nats per byte) theo nguồn.\n\n## Điểm đáng chú ý\n\n- Mô hình phát hành theo giấy phép Amazon Ergo Open-Weights License: Cho phép người dùng chạy, tinh chỉnh (fine-tune), sửa đổi, phân phối lại và tích hợp vào các sản phẩm thương mại miễn phí, tuân theo chính sách sử dụng chấp nhận được.\n- Hiệu quả tính toán huấn luyện: Theo nguồn, mô hình base của Ergo đạt hiệu quả tính toán gấp 19,6 lần Kimi K2 Base trên tập dữ liệu mã nguồn và gấp 5,9 lần trên tập văn bản (tính theo tỷ lệ điện toán cần thiết để đạt mức tổn thất NPB cố định).\n- Chi phí suy luận công bố: Dịch vụ trên Amazon Bedrock có giá 1 USD cho mỗi triệu token đầu vào và 3 USD cho mỗi triệu token đầu ra. Trên benchmark AI SWE, mô hình mất trung bình 14,3 phút và 1,41 USD cho mỗi tác vụ (theo nguồn, nhanh hơn 50% và rẻ hơn 10% so với Kimi K3.1 Pro).\n- Kiểm soát an toàn agent: Mô hình được huấn luyện để dừng lại và hỏi người dùng trước khi tiến hành các thao tác nguy hiểm, có cơ chế kháng chỉ thị độc hại và cam kết không lưu trữ dữ liệu (zero data retention) trên Bedrock.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Ty 1.0: Fast Python type checker and language server",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "description": "",
+      "published": "2026-12-01T16:55:20Z",
+      "points": 656,
+      "repo": null
+    },
+    "verdict": {
+      "id": 17,
+      "score": 8,
+      "reason": "Phát hành bản 1.0 chính thức của công cụ type checker và LSP nhanh cho Python.",
+      "topic": "Python"
+    },
+    "slug": "ty-1-0-fast-python-type-checker-and-language-serve-224096",
+    "summary": "Astral phát hành ty 1.0, công cụ kiểm tra kiểu dữ liệu và language server cho Python viết bằng Rust với kiến trúc cập nhật tăng dần.\nCông cụ tập trung vào hiệu năng thực thi cao, giảm mức tiêu thụ bộ nhớ và áp dụng hệ thống kiểu tập hợp kết hợp kiểu dần dần.",
+    "body_markdown": "## Vấn đề\n\nCác công cụ kiểm tra kiểu dữ liệu truyền thống trong hệ sinh thái Python thường gặp hạn chế về hiệu năng xử lý và tiêu tốn nhiều bộ nhớ khi làm việc với các dự án lớn. Khả năng phản hồi tức thời trong trình soạn thảo đôi khi chưa đủ nhanh để duy trì trải nghiệm liền mạch. Bên cạnh đó, việc giải quyết các trường hợp suy luận kiểu phức tạp như generic, hàm không khai báo kiểu trả về hoặc các biểu thức kết hợp nhiều điều kiện kiểm tra thường dẫn đến cảnh báo sai hoặc bỏ sót lỗi thời gian chạy. Việc kiểm tra kiểu cho các tệp script đơn lẻ có yêu cầu phiên bản hoặc phụ thuộc xung đột cũng gặp nhiều khó khăn.\n\n## Cách hoạt động\n\nty được viết bằng ngôn ngữ Rust và thiết kế xoay quanh kiến trúc tăng dần (incrementality), giúp xử lý nhanh các bản cập nhật trực tiếp trong trình soạn thảo và các tiến trình chạy nền. Nền tảng phân tích kiểu của ty kết hợp giữa kiểu dần dần (gradual typing) và kiểu tập hợp (set-theoretic typing), bổ sung bộ giải generic và cơ chế suy luận hai chiều (bidirectional inference). Công cụ cung cấp tính năng tùy chọn (opt-in) để suy luận kiểu trả về cho các hàm thiếu chú thích kiểu.\n\nNhờ tích hợp với uv, ty hỗ trợ đọc thông số nội tuyến theo PEP 723 của các script độc lập, tự động thiết lập môi trường cách ly cho từng tệp để kiểm tra mà không gây xung đột phụ thuộc. Hệ thống chẩn đoán của ty có khả năng liên kết cảnh báo với nguyên nhân gốc qua nhiều tệp, hỗ trợ tự động sửa lỗi bằng lệnh `ty check --fix`, sinh chú thích bỏ qua cảnh báo bằng `--add-ignore`, hoặc ghi nhận lỗi hiện tại vào tệp cơ sở thông qua `--update-baseline` để hỗ trợ quy trình CI.\n\n## Trade-off và hạn chế\n\nĐể mã nguồn Python phổ biến ít phải dùng ép kiểu hoặc khai báo thủ công, ty mặc định nới lỏng một số quy tắc thu hẹp kiểu sau các câu lệnh kiểm tra (như `isinstance`), dẫn đến việc phải đánh đổi tính đúng đắn chặt chẽ (soundness) lấy tính tiện dụng; người dùng cần kích hoạt tùy chọn riêng nếu muốn thu hẹp kiểu generic nghiêm ngặt. Tính năng tự suy luận kiểu trả về cho hàm không chú thích cũng không được bật mặc định mà phụ thuộc vào cấu hình của người dùng. \n\nTính năng tích hợp với uv để quản lý script hiện chỉ dừng ở giai đoạn xem trước (preview). Mặc dù tỷ lệ lỗi kiểm tra theo bộ thử nghiệm tuân thủ kiểu của Python đã giảm, ty vẫn tồn tại 14 cảnh báo sai và 13 lỗi bị bỏ sót (theo nguồn, bộ kiểm thử này cũng không đại diện hoàn hảo cho môi trường thực tế). Về hiệu năng, theo nguồn, ty không phải là công cụ dẫn đầu tuyệt đối ở mọi trường hợp, khi vẫn đứng sau đối thủ trên 2/18 dự án trong benchmark kiểm tra kiểu và 3/17 dự án trong benchmark trình soạn thảo.\n\n## Điểm đáng chú ý\n\nTheo nguồn, việc chuyển đổi sang ty tại OpenAI cho nhiều triệu dòng mã đã giúp tăng tốc độ trung vị lên 24 lần và giảm 73% lượng bộ nhớ đỉnh sử dụng. Kết quả đánh giá hiệu năng của Astral chỉ ra ty nhanh hơn Pyrefly 1,46 lần và nhanh hơn Zuban 3,56 lần theo trung bình nhân khi kiểm tra kiểu, đồng thời nhanh hơn lần lượt 7,73 lần và 3,22 lần khi làm nhiệm vụ language server.\n\nTheo nguồn từ đợt kiểm tra tháng 11 trên 25.000 gói PyPI được tải nhiều nhất, ty chiếm 11,6% số kho lưu trữ có dùng type checker (đứng thứ ba sau mypy và Pyright), và đạt 22,6% trong nhóm dự án được tạo mới trong năm gần nhất. Công cụ cũng đã được đưa vào sử dụng tại các dự án như FastAPI và tox, với định hướng trong tương lai sẽ mở rộng sang phân tích mã thừa, linting nhận biết kiểu và chọn lọc ca kiểm thử theo kiểu dữ liệu.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Advent of Code 2026",
+      "url": "https://adventofcode.com/2026",
+      "description": "",
+      "published": "2026-12-01T13:47:57Z",
+      "points": 755,
+      "repo": null
+    },
+    "verdict": {
+      "id": 23,
+      "score": 7,
+      "reason": "Sự kiện thử thách giải đố lập trình thường niên nổi bật bắt đầu.",
+      "topic": "Programming"
+    },
+    "slug": "advent-of-code-2026-a7ab6f",
+    "summary": "Nội dung nguồn cung cấp thông tin ngắn gọn về đơn vị giao dịch Jane Street cùng các mảng công nghệ đang được họ ứng dụng.\nKèm theo đó là giao diện trực quan dạng ký tự ASCII thể hiện tiến trình các ngày thử thách 1, 2 và 3.",
+    "body_markdown": "## Vấn đề\nVấn đề kỹ thuật hay bài toán lập trình cụ thể cần xử lý không được trình bày trong văn bản nguồn (chưa rõ). Dữ liệu cung cấp chỉ gồm lời tự giới thiệu của nhà tài trợ Jane Street và một phần giao diện dạng ký tự ASCII đại diện cho các ngày thử thách.\n\n## Cách hoạt động\nTheo nguồn, Jane Street tham gia giao dịch trên các thị trường khắp thế giới dựa trên việc kết hợp machine learning, thống kê, hệ thống phân tán và phần cứng có thể lập trình (programmable hardware). Về mặt hiển thị, giao diện sử dụng đồ họa ASCII thể hiện các mốc ngày 1, 2 (kèm ký hiệu hai sao) và ngày 3; tuy nhiên quy tắc vận hành và cách giải quyết các câu đố cụ thể chưa rõ theo nguồn.\n\n## Trade-off và hạn chế\nNội dung được cung cấp mang tính chất giao diện tóm lược và trích đoạn quảng bá, nên các phân tích chi tiết về sự đánh đổi kỹ thuật, hiệu năng hay độ trễ hệ thống đều chưa rõ. Dạng biểu diễn bằng ASCII art không cung cấp đủ chi tiết kiến trúc chuyên sâu hay thông số kỹ thuật đo lường.\n\n## Điểm đáng chú ý\nTheo nguồn, Jane Street duy trì mạng lưới văn phòng tại New York, London, Hong Kong, Singapore và Amsterdam. Điểm nổi bật về mặt công nghệ của đơn vị này là việc phối hợp đồng thời giữa hệ thống phân tán, thống kê, học máy và phần cứng có thể lập trình để phục vụ hoạt động giao dịch toàn cầu.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "description": "",
+      "published": "2026-12-01T16:27:59Z",
+      "points": 435,
+      "repo": null
+    },
+    "verdict": {
+      "id": 18,
+      "score": 7,
+      "reason": "Phân tích kỹ thuật chi tiết so sánh prompt cache giữa Claude và GPT.",
+      "topic": "AI"
+    },
+    "slug": "claude-5-minute-prompt-cache-vs-gpt-30-minute-cach-a20805",
+    "summary": "Khoảng thời gian sống bộ nhớ đệm 5 phút của Claude khiến 23,1% chi phí lập trình bị lãng phí vào việc ghi lại cache khi nhà phát triển tạm dừng, cao hơn nhiều mức 9,3% của GPT có TTL 30 phút.\nCác khoảng nghỉ ngắn từ 5 đến 30 phút là nguyên nhân chính dẫn đến sự chênh lệch chi phí này, dù cả hai dịch vụ đều áp dụng cùng mức đơn giá nhân cho thao tác đọc và ghi cache.",
+    "body_markdown": "## Vấn đề\n\nTrong các phiên làm việc của tác vụ lập trình (coding agent), độ dài ngữ cảnh tăng dần sau mỗi lượt do tích lũy mã nguồn, công cụ và diff. Cả Claude (Opus 5.5, Sonnet 5.5) và GPT (GPT-6.1 Sol) đều áp dụng chung công thức tính giá cache: đọc ở mức 0,05x giá input và ghi mặc định ở mức 1,25x giá input. Tuy nhiên, sự khác biệt nằm ở thời gian tồn tại (TTL) mặc định của cache: Claude đặt mặc định là 5 phút, trong khi GPT đặt tối thiểu 30 phút.\n\nTheo nguồn phân tích từ 30 ngày lưu lượng coding agent (từ ngày 24/10 đến 22/11/2026) trên các công cụ như Claude Code, OpenCode, Codex, Pi và Kilo, có tới 23,1% tổng hóa đơn Claude phát sinh do phải ghi lại cache bị hết hạn khi lập trình viên rời màn hình, trong khi con số này ở GPT chỉ là 9,3%. \n\nQuan niệm phổ biến cho rằng chi phí mất cache chủ yếu đến từ việc tắt máy qua đêm là không chính xác. Thực tế, các khoảng nghỉ từ 5 đến 30 phút chiếm tới 15,2% hóa đơn của Claude (so với 0,8% ở GPT). Cụ thể, một lần dừng 8 phút trong phiên Opus 5.5 với prompt 210.000 token biến một lượt đọc giá 0,04 USD thành lượt ghi giá 1,05 USD theo nguồn niêm yết của Anthropic, và tình trạng này xảy ra ở 81% các khoảng dừng Opus 5.5 trong khung thời gian đo lường.\n\n## Cách hoạt động\n\nKhi agent tự động vận hành liên tục (chạy kiểm thử, sửa file), các yêu cầu gửi đến cách nhau vài giây. Mỗi thao tác đọc cache thành công sẽ làm mới lại bộ đếm thời gian (TTL) trên cả hai hệ thống, giữ cho ngữ cảnh luôn ấm ở mức phí 0,05x.\n\nSự cố phát sinh khi agent dừng lại để đợi con người kiểm tra mã hoặc nghỉ giải lao:\n- **Anthropic API và Vertex:** Tỷ lệ đọc cache đầy đủ (trên 90%) giữ ở mức 98,4% trong khoảng 4:45 đến 5:00, nhưng tụt dốc xuống còn 6,5% ở mốc 5:15 đến 5:30 (Vertex giảm từ 92,2% xuống 5,0%). Đáng lưu ý, Anthropic và Vertex kích hoạt đồng hồ đếm ngược ngay khi yêu cầu bắt đầu xử lý. Do đó, các lượt suy luận kéo dài sẽ trừ trực tiếp vào khung 5 phút, và những lượt xử lý vượt quá 5 phút sẽ tự làm hết hạn cache của chính mình (chiếm 0,19% chi phí input theo nguồn).\n- **AWS Bedrock:** Cùng áp dụng TTL 5 phút nhưng tính giờ từ lúc kết thúc phản hồi trước đến khi bắt đầu yêu cầu tiếp theo, hit rate giảm từ 91,3% (ở mốc 4:45 - 5:00) xuống 2,5% (ở mốc 5:00 - 5:15).\n- **GPT trên Azure:** Giữ tỷ lệ hit rate 95,8% kéo dài đến khoảng 27 đến 29 phút, đạt 52,5% ở phút 29 đến 31, và rơi xuống 1,9% ở phút 31 đến 33, khớp với mốc sàn 30 phút được ghi nhận.\n\nTheo nguồn, tần suất tạm dừng trên 5 phút của lập trình viên là tương đương nhau giữa hai họ mô hình (ví dụ: phiên 1-4 giờ đều có trung bình 3,3 lần dừng). Do đó, khoảng cách hóa đơn hoàn toàn do cơ chế bộ đếm thời gian quy định.\n\n## Trade-off và hạn chế\n\nNguồn đã thử nghiệm các phương án xử lý trên Claude nhưng đều đi kèm các đánh đổi kỹ thuật:\n\n- **Tùy chọn cache 1 giờ (phí ghi 2,0x):**\n  - Nếu bật mặc định từ lượt đầu tiên, chi phí ghi bị đội thêm 0,75x trên mỗi token, khiến 87% đến 89% số phiên phải trả nhiều tiền hơn, đẩy hóa đơn chung tăng từ 1% đến 10% tùy mô hình.\n  - Nếu chuyển đổi giữa chừng từ cache 5 phút ấm sang cache 1 giờ trên Anthropic API và Vertex, hệ thống không tận dụng được cache sẵn có mà đọc 0 token và ghi lại toàn bộ prompt ở mức phí 2,0x (theo thử nghiệm thực tế của nguồn, Bedrock là ngoại lệ chưa công bố khi vẫn đọc được tiền tố 5 phút).\n  - Giải pháp khả thi với tùy chọn 1 giờ là chuyển đổi nguội (cold switch) ngay sau lần hết hạn đầu tiên ở lượt thứ 10 trở đi (tiết kiệm ròng khoảng 5% đến 7%), hoặc cố định system prompt/tool ở 1 giờ và message ở 5 phút từ đầu (nhưng thẻ 1 giờ buộc phải đặt trước 5 phút để tránh lỗi HTTP 400).\n\n- **Phương pháp Adaptive keep-alive ping (`max_tokens: 0`):**\n  - Gửi lại chính xác body yêu cầu trước đó với `max_tokens: 0` sau 4,5 phút nhàn rỗi giúp tiết kiệm ròng 8% đến 9% (tổng giảm 12% đến 14%).\n  - Hạn chế: Cơ chế này bị từ chối nếu request sử dụng `thinking.type: \"enabled\"`, structured outputs (`output_config.format`), forced `tool_choice`, hoặc Message Batches. Ngoài ra, việc thay đổi cấu hình thinking sẽ làm đổi cache key, buộc phải dùng phương án khác.\n  - Hệ thống điều phối phải lưu toàn bộ body của request gần nhất trong bộ nhớ tối đa khoảng 30 phút.\n  - Lãng phí ping cuối phiên: Khi người dùng rời hẳn không quay lại, các ping duy trì sẽ vô nghĩa. Theo nguồn tính toán, có 43% đến 52% số phiên dài tốn chi phí ping nhiều hơn số tiền tiết kiệm được của riêng phiên đó, dù trên toàn bộ hệ thống vẫn ghi nhận mức tiết kiệm ròng.\n\n## Điểm đáng chú ý\n\n- **Chênh lệch 34 lần chi phí cho cùng bảng giá:** Cả Claude Sonnet 5.5 và GPT-6.1 Sol đều có giá niêm yết 2 USD/triệu token input và 10 USD/triệu token output, cùng phí ghi 1,25x và đọc 0,05x. Tuy nhiên, khi xảy ra khoảng nghỉ 5 đến 30 phút, tỷ lệ miss cache của Sonnet 5.5 là 81,2% trong khi GPT-6.1 Sol chỉ là 2,3%. Điều này khiến chi phí kỳ vọng cho mỗi lần tạm dừng của Sonnet 5.5 là 0,28 USD, so với 0,008 USD của GPT-6.1 Sol (chênh lệch tới 34 lần theo nguồn).\n- **Quy mô thiệt hại nhân sự:** Với giả định một lập trình viên nghỉ 4 lần (từ 5 đến 30 phút) mỗi ngày, chi phí phát sinh hàng tháng trên mỗi người dùng là khoảng 23 USD đối với Sonnet 5.5 (so với 0,66 USD trên GPT-6.1 Sol). Nếu dùng Opus 5.5, chi phí phát sinh là khoảng 69 USD/tháng cho mỗi nhân sự, tương đương khoảng 1.380 USD/tháng cho một nhóm 20 kỹ sư theo tính toán của nguồn.\n- **Tối ưu hóa theo chiều sâu hội thoại:** Xác suất người dùng gửi tiếp yêu cầu tăng dần theo số lượt tương tác (từ 2,7% ở các lượt 1-5 lên 10,7% ở lượt 6-10, 19,5% ở lượt 21-40 và 30,8% sau lượt 100). Do đó, chiến lược ping hiệu quả nhất là không ping ở các lượt đầu ngắn và áp dụng 2 đến 6 ping ở các lượt sâu hơn, giúp thu hẹp hơn một nửa khoảng cách chênh lệch chi phí so với GPT.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+      "url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "description": "",
+      "published": "2026-12-01T13:36:15Z",
+      "points": 422,
+      "repo": null
+    },
+    "verdict": {
+      "id": 24,
+      "score": 7,
+      "reason": "Sự cố kiểm duyệt ứng dụng nghiêm trọng trên Apple App Store liên quan đến mã độc lừa đảo.",
+      "topic": "Security"
+    },
+    "slug": "fake-meta-ads-manager-apps-passed-app-store-review-80f2f3",
+    "summary": "Nhiều ứng dụng mạo danh Meta Ads Manager đã lọt qua quy trình duyệt App Store và chiếm vị trí quảng cáo tìm kiếm cao nhất để đánh cắp phiên đăng nhập Facebook.\nKẻ tấn công sử dụng máy chủ kích hoạt giao diện giả lập và trình duyệt nhúng nhằm thu thập cookie phiên, vô hiệu hóa lớp bảo vệ 2FA của nạn nhân.",
+    "body_markdown": "## Vấn đề\n\nNhiều ứng dụng giả mạo công cụ Meta Ads Manager đã vượt qua quy trình kiểm duyệt (App Review) của Apple và xuất hiện công khai trên App Store, thậm chí chiếm vị trí quảng cáo tìm kiếm trả phí hàng đầu (Apple Search Ads) bên trên cả ứng dụng chính thức của Meta. Theo nguồn, trong khoảng thời gian từ ngày 18 đến 30 tháng 11 năm 2026, có 19 ứng dụng dạng này từ 19 tài khoản lập trình viên khác nhau được phát hành.\n\nNguyên nhân bắt nguồn từ việc quy trình App Review chỉ đánh giá ứng dụng một lần tại thời điểm nộp kiểm duyệt. Điều này tạo kẽ hở cho các ứng dụng hiển thị một giao diện tiện ích thông thường đối với người kiểm duyệt, nhưng chuyển hướng thành công cụ đánh cắp thông tin người dùng ngay sau khi được phê duyệt.\n\n## Cách hoạt động\n\n- **Cơ chế ngụy trang và kích hoạt từ xa (Decoy & Switch):** Ứng dụng mang bản chất của hai hệ thống trong một. Khi ở chế độ duyệt hoặc khi ngắt kết nối mạng (chế độ máy bay), ứng dụng hoạt động như một tiện ích kinh doanh hợp lệ (như sổ ghi chép, bảng giá, sơ đồ khách hàng với dữ liệu mẫu) khớp với mô tả trên App Store. Sau khi được duyệt, kẻ tấn công kích hoạt công tắc từ phía máy chủ mà không cần tải lên bản cập nhật nhị phân mới, biến ứng dụng thành giao diện \"Meta Ads Manager\".\n- **Trình duyệt nhúng nội bộ thay vì API an toàn:** Ứng dụng không sử dụng framework đăng nhập an toàn của Apple (`ASWebAuthenticationSession`), Safari (`SafariServices`) hay Facebook SDK chính thức. Thay vào đó, nó mở trang đăng nhập thật `facebook.com` bên trong trình duyệt nhúng của ứng dụng thông qua WebKit (`WKWebsiteDataStore`).\n- **Đánh cắp cookie phiên để vượt 2FA:** Vì trang đăng nhập là trang thật của Facebook, nạn nhân nhập mật khẩu và mã xác thực hai yếu tố (2FA) thành công. Ứng dụng sau đó trích xuất toàn bộ cookie phiên (bao gồm `c_user`, `xs`, `datr`...) bằng mã script can thiệp (`WKUserScript`) và gửi dữ liệu về máy chủ của kẻ tấn công qua `URLSession`.\n- **Chiếm đoạt tài nguyên:** Phiên đăng nhập được tạo từ chính thiết bị và vị trí của nạn nhân nên không kích hoạt cảnh báo bất thường từ thiết bị lạ. Theo thử nghiệm của tác giả vào năm 2025 với tài khoản thử nghiệm của Meta, chỉ trong 2 đến 4 giờ sau khi đăng nhập, tài khoản quảng cáo và danh mục kinh doanh đã bị tước đoạt, đồng thời xuất hiện các bài đăng vi phạm chính sách dẫn đến việc tài khoản bị khóa vĩnh viễn.\n\n## Trade-off và hạn chế\n\n- **Về phía kẻ tấn công:** Mô hình này phụ thuộc hoàn toàn vào máy chủ điều khiển từ xa; nếu mất kết nối mạng hoặc công tắc tắt, ứng dụng chỉ là công cụ rác không có khả năng lừa đảo. Kẻ tấn công cũng phải liên tục đánh đổi chi phí duy trì hàng loạt tài khoản lập trình viên khác nhau (theo nguồn là 19 tài khoản cho 19 ứng dụng) do ứng dụng sẽ bị Apple xóa bỏ khi bị phát hiện công khai.\n- **Về phía cơ chế kiểm soát của Apple:** Việc kiểm duyệt tĩnh tại thời điểm nộp mã nguồn không thể phát hiện các hành vi bị ẩn kích hoạt động từ máy chủ. Đồng thời, hệ thống Apple Search Ads bộc lộ hạn chế trong việc rà soát vi phạm bản quyền và chính sách quảng cáo, cho phép ứng dụng mạo danh dùng biểu tượng và tên gọi thương hiệu của Meta để đấu giá vượt lên ứng dụng gốc. Việc gỡ bỏ ứng dụng sau khi phát hiện chỉ xử lý được từng trường hợp đơn lẻ mà không ngăn chặn được phương thức lặp lại.\n\n## Điểm đáng chú ý\n\n- **Dấu vết kỹ thuật chung:** Cả ba ứng dụng được phân tích sâu đều dùng chung danh sách tên cookie Facebook, các khóa lưu trữ nội bộ (như `saved_fb_c_user`, `pending_switch_backup_cookies`), bộ lọc tiêu đề trang của Facebook và chứa cả các chuỗi ký tự tiếng Việt (như \"trình duyệt\", \"hỗ trợ\", \"Trên Facebook\"), cho thấy chúng xuất phát từ một bộ mã nguồn và một đơn vị vận hành.\n- **Lỗ hổng quy trình kiểm duyệt kéo dài:** Sơ đồ tấn công này từng được tác giả báo cáo chi tiết kèm dữ liệu mạng và mẫu phân tích cho Apple vào tháng 7 năm 2025 (mã báo cáo OE110287657691), nhưng Apple chỉ gỡ lẻ tẻ các ứng dụng và đóng báo cáo với lý do ngoài phạm vi. Dù Apple đã cập nhật điều khoản 2.5.19 vào tháng 10 năm 2026 để cấm che giấu tính năng, làn sóng 19 ứng dụng mới vẫn lọt qua chỉ 6 tuần sau đó.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "ATProto's private data protocol is now in beta",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+      "description": "",
+      "published": "2026-12-01T19:07:37Z",
+      "points": 375,
+      "repo": null
+    },
+    "verdict": {
+      "id": 12,
+      "score": 7,
+      "reason": "Giao thức dữ liệu riêng tư của ATProto bước vào giai đoạn thử nghiệm beta.",
+      "topic": "Networking"
+    },
+    "slug": "atproto-s-private-data-protocol-is-now-in-beta-f0d8b0",
+    "summary": "ATProto mở rộng giao thức với bản beta công khai của tính năng spaces nhằm hỗ trợ dữ liệu và nhóm tương tác có phạm vi phân quyền ngoài mạng công cộng.\nHệ sinh thái đã cập nhật công cụ và ghi nhận hơn 1.300 máy chủ PDS kích hoạt hỗ trợ ngay sau khi phát hành.",
+    "body_markdown": "## Vấn đề\n\nPhần lớn tương tác trực tuyến của người dùng diễn ra trong các mối quan hệ riêng tư hoặc nhóm nhỏ như chia sẻ ảnh gia đình, cộng đồng địa phương hay bộ sưu tập cá nhân. Tuy nhiên, các trải nghiệm này chủ yếu bị giam lỏng trong các nền tảng tập trung vốn ưu tiên chỉ số tương tác. Trong khi đó, giao thức ATProto ban đầu chủ yếu thiết kế cho mạng xã hội mở và dữ liệu công khai trên toàn internet, chưa có cơ chế phù hợp cho các phạm vi giao tiếp hẹp hơn.\n\n## Cách hoạt động\n\nSpaces được xem như một phiên bản thu nhỏ, nhẹ và ít chi phí vận hành của mạng ATProto toàn cầu:\n- **Lưu trữ và định dạng:** Dữ liệu trong không gian (space) vẫn lưu trữ trực tiếp trên máy chủ PDS (Personal Data Server) của người dùng, được định nghĩa thông qua các lexicon và tương thích trên nhiều giao diện ứng dụng.\n- **Ranh giới truy cập:** Thay vì công khai và phát rộng như ATProto mặc định, một space xác định ngữ cảnh xã hội cùng ranh giới truy cập. Bất kỳ cá nhân hoặc ứng dụng nào được cấp quyền vào một space đều có thể truy cập toàn bộ dữ liệu nằm trong không gian đó.\n- **Tính linh hoạt của nhóm:** Quy chuẩn mở Atmosphere Groups xây dựng trên spaces cho phép tạo nhóm hoạt động độc lập với một ứng dụng cụ thể. Người dùng có thể mang theo nhóm dữ liệu này khi chuyển đổi hoặc sử dụng đồng thời trên nhiều ứng dụng khác nhau trong hệ sinh thái Atmosphere bằng tài khoản ATProto sẵn có.\n\n## Trade-off và hạn chế\n\n- **Ranh giới quyền hạn dạng nhị phân:** Cơ chế cấp quyền hoạt động ở cấp độ toàn bộ space; khi một bên được cấp quyền, họ sẽ xem được tất cả dữ liệu bên trong không gian đó. Nguồn chưa nêu chi tiết về khả năng phân quyền chi tiết (fine-grained access control) cho từng bản ghi riêng lẻ.\n- **Giao thức mới ở bản beta:** Do là giao thức mới ra mắt, sản phẩm vẫn còn những điểm chưa hoàn thiện (\"rough edges\") cần tiếp tục xử lý cùng cộng đồng.\n- **Chi tiết bảo mật và mã hóa:** Cơ chế đồng bộ mới và phương thức kỹ thuật cụ thể để bảo vệ dữ liệu private/nhóm chưa được nguồn giải thích cụ thể.\n\n## Điểm đáng chú ý\n\n- **Độ phủ hạ tầng ban đầu:** Theo nguồn, hơn 1.300 máy chủ lưu trữ PDS đã kích hoạt hỗ trợ spaces trong vòng 24 giờ kể từ thời điểm phát hành.\n- **Sự tham gia của mạng lưới:** Tính năng được kích hoạt trên các nhà cung cấp hạ tầng chính như Bluesky, Self Hosted Social, Eurosky, Blacksky và Northsky.\n- **Bộ công cụ phát triển:** Đã cập nhật bản PDS tham chiếu (reference PDS), tài liệu, hướng dẫn cơ chế đồng bộ, tiện ích Jetstream spaces, và các SDK chính thức bằng Go và TypeScript.\n- **Lộ trình:** Bản alpha từng ra mắt vào tháng 8 (theo nguồn) trước khi trải qua giai đoạn thiết kế mở để chuyển thành bản beta công khai hiện tại. Ứng dụng chia sẻ ảnh Grain là một ví dụ đã tích hợp Atmosphere Groups dựa trên giao thức này.",
+    "quality": "fulltext"
+  },
+  {
+    "candidate": {
+      "source": "hn",
+      "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+      "url": "https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b",
+      "description": "https://www.reddit.com/r/backblaze/comments/1ya3iol/backblaz...",
+      "published": "2026-12-01T17:14:13Z",
+      "points": 355,
+      "repo": null
+    },
+    "verdict": {
+      "id": 15,
+      "score": 7,
+      "reason": "Sự cố quyền riêng tư đáng chú ý khi Backblaze B2 gửi tên tệp tin đến trình theo dõi quảng cáo.",
+      "topic": "Security"
+    },
+    "slug": "backblaze-sending-the-names-of-files-on-b2-to-an-a-78ece0",
+    "summary": "Backblaze bị phát hiện gửi tên tập tin của người dùng trên B2 đến trình theo dõi quảng cáo của LinkedIn.\nSự việc này diễn ra sau các tranh cãi về chính sách quyền riêng tư mới và lặp lại sự cố tương tự với Facebook năm 2021.",
+    "body_markdown": "## Vấn đề\nTheo nguồn tin, dịch vụ Backblaze đang chuyển dữ liệu tên tập tin của người dùng trên dịch vụ lưu trữ B2 tới trình theo dõi của LinkedIn. Tình trạng này được phát hiện sau các tranh luận xoay quanh chính sách quyền riêng tư mới của Backblaze, lặp lại sự cố mà công ty từng thừa nhận vào năm 2021 khi chuyển nhầm tên tập tin của người dùng cho Facebook.\n\n## Cách hoạt động\nNguồn tin ghi nhận tác giả đã kiểm tra lại trang web của Backblaze sau các ồn ào về chính sách quyền riêng tư và phát hiện hành vi gửi dữ liệu tên tập tin sang LinkedIn. Tuy nhiên, cơ chế kỹ thuật cụ thể khiến dữ liệu bị gửi đi (như lỗi cấu hình trình theo dõi, mã kịch bản phía giao diện hay lỗ hổng tích hợp) hiện chưa rõ do nguồn không cung cấp chi tiết.\n\n## Trade-off và hạn chế\n- Rủi ro quyền riêng tư: Việc tích hợp các công cụ theo dõi tiếp thị trên giao diện quản lý dữ liệu tạo ra nguy cơ rò rỉ siêu dữ liệu (tên tập tin) của người dùng sang các nền tảng quảng cáo bên thứ ba.\n- Kiểm soát chất lượng và tuân thủ: Việc sự cố tái diễn với một đối tác quảng cáo khác cho thấy hạn chế trong việc giám sát và cô lập các đoạn mã theo dõi để ngăn chúng thu thập dữ liệu nhạy cảm.\n- Thiếu thông tin kỹ thuật: Nguồn hiện tại chưa nêu rõ phạm vi người dùng bị ảnh hưởng, lưu lượng cụ thể bị chia sẻ hay phản hồi chính thức từ Backblaze.\n\n## Điểm đáng chú ý\n- Theo nguồn, Backblaze từng thừa nhận vào năm 2021 việc chia sẻ nhầm siêu dữ liệu/tên tập tin với Facebook, và hiện tại dữ liệu lại tiếp tục bị gửi tới LinkedIn.\n- Vấn đề chỉ được phát hiện khi người dùng chủ động kiểm tra hệ thống sau các tranh cãi về thay đổi trong chính sách quyền riêng tư của nhà cung cấp.",
+    "quality": "fulltext"
+  }
+]
